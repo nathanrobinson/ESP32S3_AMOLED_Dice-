@@ -50,7 +50,7 @@ constexpr uint8_t DICE_TYPES[] = {4, 6, 8, 10, 12, 20, 100};
 constexpr uint8_t NUM_DICE_TYPES = sizeof(DICE_TYPES) / sizeof(DICE_TYPES[0]);
 constexpr uint8_t MAX_DICE = 6;
 
-constexpr unsigned long ROLL_DURATION_MS = 1100;
+constexpr unsigned long ROLL_DURATION_MS = 1150;
 constexpr uint32_t AUTO_SLEEP_MS = 180000; // 3 minutes idle timeout
 
 constexpr float SHAKE_MAG_THRESHOLD = 0.55f;
@@ -70,6 +70,14 @@ struct DiceAppState
     int16_t diceOffsetX[MAX_DICE] = {0};
     int16_t diceOffsetY[MAX_DICE] = {0};
     float diceAngle[MAX_DICE] = {0.0f};
+
+    // 3D Euler orientation & spin velocities
+    float rotX[MAX_DICE] = {0.0f};
+    float rotY[MAX_DICE] = {0.0f};
+    float rotZ[MAX_DICE] = {0.0f};
+    float velX[MAX_DICE] = {0.0f};
+    float velY[MAX_DICE] = {0.0f};
+    float velZ[MAX_DICE] = {0.0f};
 
     bool isRolling = false;
     bool forceMaxRoll = false;
